@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cdn-cgi/
+
+Sitemap: https://xn--z3vu27aozdh0r.cn/sitemap.xml
