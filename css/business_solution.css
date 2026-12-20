@@ -1,5 +1,5 @@
 .inner-page-banner{padding:120px 0 90px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0f3a2c,#1e5e43)}
-.inner-page-banner::before{content:"";position:absolute;inset:0;background-image:url('../images/about.jpg');background-size:cover;background-position:center;opacity:.18;mix-blend-mode:luminosity}
+.inner-page-banner::before{content:"";position:absolute;inset:0;background-image:url('../images/about.webp');background-size:cover;background-position:center;opacity:.18;mix-blend-mode:luminosity}
 .inner-page-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(15,58,44,.9),rgba(15,58,44,.4))}
 .inner-page-banner.banner-no-overlay::before{display:none}
 .inner-page-banner.banner-no-overlay::after{display:none}
@@ -30,7 +30,7 @@
 .bs-actions .btn{padding:9px 20px;font-size:13px}
 
 .bs-guard{padding:96px 0;position:relative;overflow:hidden}
-.bs-guard::before{content:"";position:absolute;inset:0;background-image:url('../images/about.jpg');background-size:cover;background-position:center;opacity:.08;filter:grayscale(.5)}
+.bs-guard::before{content:"";position:absolute;inset:0;background-image:url('../images/about.webp');background-size:cover;background-position:center;opacity:.08;filter:grayscale(.5)}
 .guard-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
 .guard-text h2{font-size:34px;font-weight:800;margin-bottom:14px;color:#fff}
 .guard-sub{font-size:17px;color:rgba(255,255,255,.85);margin-bottom:28px;font-weight:500}
