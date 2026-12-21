@@ -17,6 +17,13 @@
       it.style.transition = 'opacity .5s ease, transform .5s ease, box-shadow .3s ease';
       io.observe(it);
     });
+    // 兜底：无论观察器是否触发，1.2s 后强制显示全部卡片，避免预览/截图环境下卡片不可见
+    setTimeout(function(){
+      items.forEach(function(it){
+        it.style.opacity = '1';
+        it.style.transform = 'translateY(0)';
+      });
+    }, 1200);
   }
   function protectImages(){
     document.querySelectorAll('.al-card-thumb').forEach(function(c){
