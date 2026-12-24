@@ -146,3 +146,39 @@
     });
   }
 })();
+
+/* ===== 照片水印（右下角：绿植租赁.cn）===== */
+(function() {
+  'use strict';
+  // WM_SCOPE: 'demo' 仅演示页生效；改为 'all' 即全站生效
+  var WM_SCOPE = 'demo';
+  var WM_TEXT = '\u7eff\u690d\u79df\u8d41.cn'; // 绿植租赁.cn
+  var DEMO_PATH = '/plant-care/wan-nian-qing-487/';
+  if (WM_SCOPE === 'demo' && location.pathname.indexOf(DEMO_PATH) === -1) return;
+
+  var s = document.createElement('style');
+  s.textContent =
+    '.wm-w{display:block;position:relative;margin:14px auto;width:-moz-fit-content;width:fit-content;max-width:100%;line-height:0}' +
+    '.wm-w img{display:block;margin:0;max-width:100%;height:auto}' +
+    '.wm-mark{position:absolute;right:8px;bottom:8px;z-index:3;pointer-events:none;font-size:12px;line-height:1.4;color:#fff;background:rgba(0,0,0,.28);padding:2px 8px;border-radius:3px;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap;letter-spacing:.5px}' +
+    '.ad-article-img{position:relative}' +
+    '.ad-article-img::after{content:"' + WM_TEXT + '";position:absolute;right:8px;bottom:8px;z-index:3;pointer-events:none;font-size:12px;line-height:1.4;color:#fff;background:rgba(0,0,0,.28);padding:2px 8px;border-radius:3px;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap}';
+  document.head.appendChild(s);
+
+  var imgs = document.querySelectorAll('img');
+  Array.prototype.forEach.call(imgs, function(img) {
+    var src = img.getAttribute('src') || '';
+    if (src.indexOf('storage/') === -1) return;
+    if (img.closest('.wm-w')) return;
+    if (img.closest('.ad-article-img')) return;
+    if (img.complete && img.naturalWidth && img.naturalWidth < 100) return;
+    var w = document.createElement('span');
+    w.className = 'wm-w';
+    img.parentNode.insertBefore(w, img);
+    w.appendChild(img);
+    var m = document.createElement('span');
+    m.className = 'wm-mark';
+    m.textContent = WM_TEXT;
+    w.appendChild(m);
+  });
+})();
