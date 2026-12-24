@@ -160,13 +160,15 @@
   var THUMB_SEL = '.profile-media,.ad-article-img,.ad-product-img,.al-card-thumb,.banner-media,.bs-media,.guard-media,.case-media,.about-media,.card-media,.news-thumb,.engineering-media,.plant-media,.customize-media,.pcl-card-img,.pdd-related-img,.pdd-thumb,.after-media,.submenu-feature-img';
 
   var wmCss = 'position:absolute;right:8px;bottom:8px;z-index:3;pointer-events:none;font-size:12px;line-height:1.4;color:#fff;background:rgba(0,0,0,.28);padding:2px 8px;border-radius:3px;text-shadow:0 1px 2px rgba(0,0,0,.45);white-space:nowrap;letter-spacing:.5px';
+  // 关键：::after 必须逐个附加到每个选择器，否则只对最后一个生效
+  var THUMB_AFTER_SEL = THUMB_SEL.split(',').map(function(sel) { return sel + '::after'; }).join(',');
   var s = document.createElement('style');
   s.textContent =
     '.wm-w{display:block;position:relative;margin:14px auto;width:-moz-fit-content;width:fit-content;max-width:100%;line-height:0}' +
     '.wm-w img{display:block;margin:0;max-width:100%;height:auto}' +
     '.wm-mark{' + wmCss + '}' +
     THUMB_SEL + '{position:relative}' +
-    THUMB_SEL + '::after{content:"' + WM_TEXT + '";' + wmCss + '}';
+    THUMB_AFTER_SEL + '{content:"' + WM_TEXT + '";' + wmCss + '}';
   document.head.appendChild(s);
 
   var imgs = document.querySelectorAll('img');
