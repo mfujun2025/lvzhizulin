@@ -152,7 +152,7 @@
   'use strict';
   // WM_SCOPE: 'demo' 仅演示页生效；改为 'all' 即全站生效
   var WM_SCOPE = 'demo';
-  var WM_TEXT = '\u7eff\u690d\u79df\u8d41.cn'; // 绿植租赁.cn
+  var WM_TEXT = '\u7f51\u5740\uff1a\u7eff\u690d\u79df\u8d41.cn'; // 网址：绿植租赁.cn
   var DEMO_PATH = '/plant-care/wan-nian-qing-487/';
   if (WM_SCOPE === 'demo' && location.pathname.indexOf(DEMO_PATH) === -1) return;
 
